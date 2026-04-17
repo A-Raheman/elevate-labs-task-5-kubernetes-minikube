@@ -47,6 +47,49 @@ kubectl scale deployment nginx-deployment --replicas=4
 minikube service nginx-service
 ```
 
+## Deployment Verification
+
+The Kubernetes application was successfully deployed and verified using Minikube.
+
+---
+
+### Pods Verification
+
+The following command was used to verify running pods:
+
+```bash
+kubectl get pods -l app=nginx
+```
+
+### Service Verification
+
+The service was verified using:
+```bash
+kubectl get svc nginx-service
+```
+
+### Application Access
+
+The application was accessed using:
+```bash
+minikube service nginx-service --url
+```
+Due to WSL environment limitations, the browser did not open automatically.
+The URL was manually accessed in the browser.
+
+### Scaling the Deployment
+
+The deployment was scaled using:
+```bash
+kubectl scale deployment nginx-deployment --replicas=4
+```
+This resulted in multiple pods running successfully.
+
+## Screenshots
+![Pods](./screenshots/pods.png)
+![Service](./screenshots/service.png)
+![Browser](./screenshots/browser.png)
+
 ## Learning Outcome
 - learned Kubernetes basics
 - deployed application using YAML
